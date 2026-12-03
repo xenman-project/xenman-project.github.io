@@ -3,7 +3,7 @@
 // <ol class="steps"> for procedures, and <p class="note">/<p class="important">.
 // Build: node tools/build-docs.mjs
 
-export const VERSION = "1.0.5";
+export const VERSION = "1.0.6";
 
 const note = (t) => `<p class="note"><strong>Note:</strong> ${t}</p>`;
 const important = (t) => `<p class="important"><strong>Important:</strong> ${t}</p>`;
@@ -59,6 +59,16 @@ ${note("XenMan is in beta. It is used daily in production, but test it on a non-
     description: "New features and fixes in XenMan releases.",
     body: `
 <p>This article describes the new features and fixes in recent XenMan releases. For the complete list, see the <a href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+<h2 id="v1-0-6">XenMan 1.0.6</h2>
+<p class="meta">Released December 3, 2026 · Beta</p>
+
+<h3 id="reworked-settings">Reworked settings</h3>
+<p>Appliance settings are organized in sections: Overview, Updates, Network, Access, Date &amp; Time and Certificate. The Overview shows what needs action. Security Updates show their status first, and the settings under <strong>Security</strong> are compact rows that open a dialog with <strong>Change</strong>.</p>
+${fig("security-settings.png", "Settings > Security")}
+
+<h3 id="node-24-23">Node.js 24.23.0</h3>
+<p>The appliance runs the latest Node.js 24 release.</p>
 
 <h2 id="v1-0-5">XenMan 1.0.5</h2>
 <p class="meta">Released November 27, 2026 · Beta</p>
@@ -210,7 +220,7 @@ ${important("Do not trust a fingerprint you have not compared. XenMan connects o
   <li><strong>Mail</strong> – configure an SMTP server under <strong>Settings &gt; Mail &amp; Logging</strong> for notifications and password resets.</li>
   <li><strong>Users</strong> – create accounts for your team under <strong>Users</strong> and assign roles and pools. See <a href="users-and-roles.html">Users and roles</a>.</li>
   <li><strong>Two-factor sign-in</strong> – turn it on for your account under <strong>Settings &gt; Account</strong>.</li>
-  <li><strong>Certificate</strong> – replace the self-signed certificate under <strong>Settings &gt; Appliance &gt; HTTPS Certificate</strong>. See <a href="security.html#https">HTTPS certificate</a>.</li>
+  <li><strong>Certificate</strong> – replace the self-signed certificate under <strong>Settings &gt; Appliance &gt; Certificate</strong>. See <a href="security.html#https">HTTPS certificate</a>.</li>
 </ul>`,
   },
 
@@ -291,10 +301,10 @@ ${fig("configure-updates.png", "The Configure Updates dialog")}
 <p>To update the appliance:</p>
 <ol class="steps">
   <li>Download <code>xenman-v&lt;version&gt;.xenup</code> from the <a href="https://github.com/xenman-project/xenman/releases/latest">latest release</a>.</li>
-  <li>In XenMan, go to <strong>Settings &gt; Appliance</strong> and select <strong>Upload update package</strong>.</li>
+  <li>In XenMan, go to <strong>Settings &gt; Appliance &gt; Updates</strong> and select <strong>Upload update package</strong>.</li>
   <li>Select the file and confirm the installation. XenMan restarts and reconnects your browser.</li>
 </ol>
-<p>Debian security updates are installed automatically in a maintenance window that you set under <strong>Settings &gt; Appliance</strong>.</p>
+<p>Debian security updates are installed automatically in a maintenance window. To set it, go to <strong>Settings &gt; Appliance &gt; Updates</strong> and change the <strong>Schedule</strong> of <strong>Security Updates</strong>.</p>
 
 <h2 id="update-docker">Update the Docker container</h2>
 <p>Pull the new image and recreate the container:<br><code>docker compose pull &amp;&amp; docker compose up -d</code></p>`,
@@ -363,7 +373,7 @@ ${note("Users without an app role cannot sign in. Pool access for operators and 
 
 <h2 id="https">HTTPS certificate</h2>
 <p>XenMan serves its web interface over HTTPS only. On first start it creates a self-signed certificate, so browsers show a warning once.</p>
-<p>To use a certificate from your own certificate authority, go to <strong>Settings &gt; Appliance &gt; HTTPS Certificate</strong> and upload PEM files (certificate, key and optional intermediate certificates) or a PFX file. XenMan checks that the key matches the certificate and switches over without a restart. Administrators see a notice 30 days before the certificate expires.</p>
+<p>To use a certificate from your own certificate authority, go to <strong>Settings &gt; Appliance &gt; Certificate</strong> and upload PEM files (certificate, key and optional intermediate certificates) or a PFX file. XenMan checks that the key matches the certificate and switches over without a restart. Administrators see a notice 30 days before the certificate expires.</p>
 ${note("For the Docker container, place <code>cert.pem</code> and <code>key.pem</code>, or <code>cert.pfx</code>, in the data directory before you start XenMan.")}
 
 <h2 id="host-certificates">XenServer host certificates</h2>

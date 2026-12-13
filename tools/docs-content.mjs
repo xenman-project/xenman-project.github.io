@@ -3,7 +3,7 @@
 // <ol class="steps"> for procedures, and <p class="note">/<p class="important">.
 // Build: node tools/build-docs.mjs
 
-export const VERSION = "1.0.6";
+export const VERSION = "1.0.7";
 
 const note = (t) => `<p class="note"><strong>Note:</strong> ${t}</p>`;
 const important = (t) => `<p class="important"><strong>Important:</strong> ${t}</p>`;
@@ -59,6 +59,12 @@ ${note("XenMan is in beta. It is used daily in production, but test it on a non-
     description: "New features and fixes in XenMan releases.",
     body: `
 <p>This article describes the new features and fixes in recent XenMan releases. For the complete list, see the <a href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+<h2 id="v1-0-7">XenMan 1.0.7</h2>
+<p class="meta">Released December 13, 2026 · Beta</p>
+
+<h3 id="node-24-24">Node.js 24.24.0</h3>
+<p>The appliance runs Node.js 24.24.0, a security release of Node.js. XenMan is otherwise unchanged from 1.0.6.</p>
 
 <h2 id="v1-0-6">XenMan 1.0.6</h2>
 <p class="meta">Released December 3, 2026 · Beta</p>

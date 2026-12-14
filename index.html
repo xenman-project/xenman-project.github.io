@@ -3,15 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XenMan | Web-based management for XenServer and XCP-ng</title>
-  <meta name="description" content="XenMan is a web-based management console for XenServer and XCP-ng. Manage pools, hosts and virtual machines from any browser.">
-  <meta property="og:title" content="XenMan | Web-based management for XenServer and XCP-ng">
-  <meta property="og:description" content="Manage XenServer and XCP-ng pools, hosts and virtual machines from any browser.">
+  <title>XenMan | XenServer web interface and XenCenter alternative</title>
+  <meta name="description" content="XenMan is a web interface for XenServer and XCP-ng. Manage pools, hosts and virtual machines in the browser, with familiar XenCenter workflows and no Windows client.">
+  <link rel="canonical" href="https://xenman-project.github.io/">
+  <meta property="og:title" content="XenMan | XenServer web interface and XenCenter alternative">
+  <meta property="og:description" content="XenMan is a web interface for XenServer and XCP-ng. Manage pools, hosts and virtual machines in the browser, with familiar XenCenter workflows and no Windows client.">
+  <meta property="og:url" content="https://xenman-project.github.io/">
   <meta property="og:image" content="https://xenman-project.github.io/img/dashboard.png">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0b3a47">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "XenMan",
+    "description": "XenMan is a web interface for XenServer and XCP-ng. Manage pools, hosts and virtual machines in the browser, with familiar XenCenter workflows and no Windows client.",
+    "url": "https://xenman-project.github.io/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Linux, Docker",
+    "downloadUrl": "https://github.com/xenman-project/xenman/releases/latest",
+    "screenshot": "https://xenman-project.github.io/img/dashboard.png",
+    "license": "https://github.com/xenman-project/xenman/blob/main/LICENSE",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "EUR"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a web interface for XenServer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. XenMan is a web interface for XenServer and XCP-ng. It runs as an appliance VM or as a Docker container and manages pools, hosts and virtual machines from any browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can XenMan replace XenCenter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For day-to-day administration, yes: pools, hosts, VMs, consoles, storage, networking, updates and performance. A few functions still require XenCenter, see Not yet supported above."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which XenServer versions are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "XenServer 8 and XCP-ng 8. XenMan is developed and tested on XenServer 8.4. It works with XenServer 9, which is not yet fully tested."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does XenMan need software on the hosts?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. XenMan connects to the pool coordinator through the XenServer API over HTTPS. Nothing is installed on the hosts."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is XenMan free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. XenMan is licensed under MIT with Commons Clause: free to use, modify and distribute. Resale is not permitted."
+        }
+      }
+    ]
+  }
+]
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +94,7 @@
         <a href="#features">Features</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#install">Installation</a>
+        <a href="#faq">FAQ</a>
         <a href="#security">Security</a>
         <a href="docs/">Documentation</a>
         <a class="nav-github" href="https://github.com/xenman-project/xenman">GitHub</a>
@@ -37,7 +108,7 @@
         <div class="hero-text">
           <p class="eyebrow">XenServer · XCP-ng</p>
           <h1>Web-based management for XenServer</h1>
-          <p class="lead">Manage pools, hosts and virtual machines from any browser. Familiar XenCenter workflows, no Windows client required.</p>
+          <p class="lead">Manage pools, hosts and virtual machines from any browser. A XenCenter alternative with familiar workflows, no Windows client required.</p>
           <div class="cta">
             <a class="button primary" id="download-stable" href="https://github.com/xenman-project/xenman/releases/latest">Download latest release</a>
             <a class="button secondary" href="#install">Installation</a>
@@ -138,6 +209,35 @@
             <li>Server Status Reports</li>
             <li>Rolling Pool Upgrade</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <h2>Frequently asked questions</h2>
+        <p class="section-lead">About XenMan as a web interface for XenServer.</p>
+        <div class="features">
+          <article class="feature">
+            <h3>Is there a web interface for XenServer?</h3>
+            <p>Yes. XenMan is a web interface for XenServer and XCP-ng. It runs as an appliance VM or as a Docker container and manages pools, hosts and virtual machines from any browser.</p>
+          </article>
+          <article class="feature">
+            <h3>Can XenMan replace XenCenter?</h3>
+            <p>For day-to-day administration, yes: pools, hosts, VMs, consoles, storage, networking, updates and performance. A few functions still require XenCenter, see Not yet supported above.</p>
+          </article>
+          <article class="feature">
+            <h3>Which XenServer versions are supported?</h3>
+            <p>XenServer 8 and XCP-ng 8. XenMan is developed and tested on XenServer 8.4. It works with XenServer 9, which is not yet fully tested.</p>
+          </article>
+          <article class="feature">
+            <h3>Does XenMan need software on the hosts?</h3>
+            <p>No. XenMan connects to the pool coordinator through the XenServer API over HTTPS. Nothing is installed on the hosts.</p>
+          </article>
+          <article class="feature">
+            <h3>Is XenMan free?</h3>
+            <p>Yes. XenMan is licensed under MIT with Commons Clause: free to use, modify and distribute. Resale is not permitted.</p>
+          </article>
         </div>
       </div>
     </section>

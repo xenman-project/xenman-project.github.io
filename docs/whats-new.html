@@ -27,7 +27,7 @@
   <div class="wrap doc-layout">
     <aside class="doc-nav">
       <details open>
-        <summary>XenMan 1.0.7</summary>
+        <summary>XenMan 1.0.8</summary>
         <ul>
           <li><a href="./">Overview</a></li>
           <li><a href="whats-new.html" aria-current="page">What's new</a></li>
@@ -47,6 +47,21 @@
       <p class="breadcrumbs"><a href="../">Home</a> / <a href="./">Documentation</a> / <span>What's new</span></p>
       <h1>What's new</h1>
       <p>This article describes the new features and fixes in recent XenMan releases. For the complete list, see the <a href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+<h2 id="v1-0-8">XenMan 1.0.8</h2>
+<p class="meta">Released December 15, 2026 · Beta</p>
+
+<h3 id="performance-alerts">Performance alerts</h3>
+<p>You can now set alerts for CPU, network, disk, memory and storage throughput on each VM, host and SR, as in XenCenter. XenMan sends an e-mail when an alert is raised, with the recipients set per pool.</p>
+
+<h3 id="update-emails">Update e-mails</h3>
+<p>The e-mail after an update is now a short summary of the result. The full report is attached as a PDF.</p>
+
+<h3 id="auto-refresh">Auto-Refresh</h3>
+<p>Auto-Refresh is on by default, and each user's setting is kept after signing in again.</p>
+
+<h3 id="security-1-0-8">Security</h3>
+<p>This release fixes findings from a source code audit. They concern the sign-in and audit log, syslog forwarding, console password recovery, removed pools and update packages. Updating is recommended. For details, see the <a href="https://github.com/xenman-project/xenman/security/advisories">security advisories</a>.</p>
 
 <h2 id="v1-0-7">XenMan 1.0.7</h2>
 <p class="meta">Released December 13, 2026 · Beta</p>
@@ -110,14 +125,14 @@
       </nav>
     </main>
 
-    <nav class="doc-toc" aria-label="In this article"><p class="doc-toc-title">In this article</p><ul><li><a href="#v1-0-7">XenMan 1.0.7</a></li><li><a href="#v1-0-6">XenMan 1.0.6</a></li><li><a href="#v1-0-5">XenMan 1.0.5</a></li><li><a href="#v1-0-4">XenMan 1.0.4</a></li></ul></nav>
+    <nav class="doc-toc" aria-label="In this article"><p class="doc-toc-title">In this article</p><ul><li><a href="#v1-0-8">XenMan 1.0.8</a></li><li><a href="#v1-0-7">XenMan 1.0.7</a></li><li><a href="#v1-0-6">XenMan 1.0.6</a></li><li><a href="#v1-0-5">XenMan 1.0.5</a></li><li><a href="#v1-0-4">XenMan 1.0.4</a></li></ul></nav>
   </div>
 
   <footer class="footer">
     <div class="wrap footer-inner">
       <div>
         <a class="brand" href="../"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg><span>xenman</span></a>
-        <p class="small">Documentation for XenMan 1.0.7. Licensed under MIT with Commons Clause. See <a href="https://github.com/xenman-project/xenman/blob/main/LICENSE">LICENSE</a>.</p>
+        <p class="small">Documentation for XenMan 1.0.8. Licensed under MIT with Commons Clause. See <a href="https://github.com/xenman-project/xenman/blob/main/LICENSE">LICENSE</a>.</p>
       </div>
       <nav class="footer-links" aria-label="Project links">
         <a href="https://github.com/xenman-project/xenman">Source code</a>

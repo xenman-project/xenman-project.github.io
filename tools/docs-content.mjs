@@ -3,7 +3,7 @@
 // <ol class="steps"> for procedures, and <p class="note">/<p class="important">.
 // Build: node tools/build-docs.mjs
 
-export const VERSION = "1.0.7";
+export const VERSION = "1.0.8";
 
 const note = (t) => `<p class="note"><strong>Note:</strong> ${t}</p>`;
 const important = (t) => `<p class="important"><strong>Important:</strong> ${t}</p>`;
@@ -59,6 +59,21 @@ ${note("XenMan is in beta. It is used daily in production, but test it on a non-
     description: "New features and fixes in XenMan releases.",
     body: `
 <p>This article describes the new features and fixes in recent XenMan releases. For the complete list, see the <a href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">changelog</a>.</p>
+
+<h2 id="v1-0-8">XenMan 1.0.8</h2>
+<p class="meta">Released December 15, 2026 · Beta</p>
+
+<h3 id="performance-alerts">Performance alerts</h3>
+<p>You can now set alerts for CPU, network, disk, memory and storage throughput on each VM, host and SR, as in XenCenter. XenMan sends an e-mail when an alert is raised, with the recipients set per pool.</p>
+
+<h3 id="update-emails">Update e-mails</h3>
+<p>The e-mail after an update is now a short summary of the result. The full report is attached as a PDF.</p>
+
+<h3 id="auto-refresh">Auto-Refresh</h3>
+<p>Auto-Refresh is on by default, and each user's setting is kept after signing in again.</p>
+
+<h3 id="security-1-0-8">Security</h3>
+<p>This release fixes findings from a source code audit. They concern the sign-in and audit log, syslog forwarding, console password recovery, removed pools and update packages. Updating is recommended. For details, see the <a href="https://github.com/xenman-project/xenman/security/advisories">security advisories</a>.</p>
 
 <h2 id="v1-0-7">XenMan 1.0.7</h2>
 <p class="meta">Released December 13, 2026 · Beta</p>

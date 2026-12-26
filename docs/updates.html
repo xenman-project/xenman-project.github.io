@@ -6,7 +6,7 @@
   <title>Update hosts and XenMan | XenMan documentation</title>
   <meta name="description" content="Install XenServer updates on a pool, configure the update channel and update XenMan itself.">
   <link rel="canonical" href="https://xenman-project.github.io/docs/updates.html">
-  <meta name="theme-color" content="#0b3a47">
+  <meta name="theme-color" content="#003d48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="docs.css">
@@ -15,14 +15,16 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="../" aria-label="XenMan home"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg><span>xenman</span></a>
-      <nav class="nav" aria-label="Site">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu</button>
+      <nav class="nav" id="menu" aria-label="Site">
         <a href="../">Home</a>
         <a href="./" aria-current="false">Documentation</a>
         <a href="https://github.com/xenman-project/xenman/releases">Releases</a>
-        <a class="nav-github" href="https://github.com/xenman-project/xenman">GitHub</a>
+        <a href="https://github.com/xenman-project/xenman">GitHub</a>
       </nav>
     </div>
   </header>
+  <script src="../menu.js"></script>
 
   <div class="wrap doc-layout">
     <aside class="doc-nav">

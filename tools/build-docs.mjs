@@ -36,7 +36,7 @@ function page(p, i) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(p.description)}">
   <link rel="canonical" href="${SITE}/docs/${p.slug === "index" ? "" : p.slug + ".html"}">
-  <meta name="theme-color" content="#0b3a47">
+  <meta name="theme-color" content="#003d48">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="docs.css">
@@ -45,14 +45,16 @@ function page(p, i) {
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="../" aria-label="XenMan home">${LOGO}<span>xenman</span></a>
-      <nav class="nav" aria-label="Site">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu</button>
+      <nav class="nav" id="menu" aria-label="Site">
         <a href="../">Home</a>
         <a href="./" aria-current="${p.slug === "index" ? "page" : "false"}">Documentation</a>
         <a href="https://github.com/xenman-project/xenman/releases">Releases</a>
-        <a class="nav-github" href="https://github.com/xenman-project/xenman">GitHub</a>
+        <a href="https://github.com/xenman-project/xenman">GitHub</a>
       </nav>
     </div>
   </header>
+  <script src="../menu.js"></script>
 
   <div class="wrap doc-layout">
     <aside class="doc-nav">

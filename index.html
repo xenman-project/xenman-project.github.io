@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="XenMan">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0b3a47">
+  <meta name="theme-color" content="#003d48">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json">
@@ -97,17 +97,19 @@
         <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
         <span>xenman</span>
       </a>
-      <nav class="nav" aria-label="Sections">
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu</button>
+      <nav class="nav" id="menu" aria-label="Sections">
         <a href="#features">Features</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#install">Installation</a>
         <a href="#faq">FAQ</a>
         <a href="#security">Security</a>
         <a href="docs/">Documentation</a>
-        <a class="nav-github" href="https://github.com/xenman-project/xenman">GitHub</a>
+        <a href="https://github.com/xenman-project/xenman">GitHub</a>
       </nav>
     </div>
   </header>
+  <script src="menu.js"></script>
 
   <main id="top">
     <section class="hero">
@@ -120,14 +122,14 @@
             <a class="button primary" id="download-stable" href="https://github.com/xenman-project/xenman/releases/latest">Download latest release</a>
             <a class="button secondary" href="#install">Installation</a>
           </div>
-          <p class="rc" id="download-rc" hidden>
-            <a class="button rc-button" href="https://github.com/xenman-project/xenman/releases"><span class="rc-tag">Preview</span> <span id="download-rc-label">Release candidate</span></a>
-            <span class="rc-note">For test environments only.</span>
-          </p>
-          <p class="hero-note">Available as Docker container and XenServer appliance.</p>
+          <p class="hero-note">Runs as a XenServer appliance or as a Docker container</p>
+          <p class="hero-note" id="download-rc" hidden>For test environments: <a href="https://github.com/xenman-project/xenman/releases" id="download-rc-label">Release candidate</a></p>
         </div>
         <figure class="hero-shot">
-          <img src="img/dashboard.png" width="1440" height="900" alt="XenMan dashboard with resources, capacity, pools and XenServer updates">
+          <picture>
+            <source srcset="img/dark-dashboard.png" media="(prefers-color-scheme: dark)">
+            <img src="img/dashboard.png" width="1440" height="900" fetchpriority="high" alt="XenMan dashboard with resources, capacity, pools and XenServer updates">
+          </picture>
         </figure>
       </div>
     </section>
@@ -135,41 +137,41 @@
     <section id="features" class="section">
       <div class="wrap">
         <h2>Features</h2>
-        <p class="section-lead">Day-to-day administration for single hosts and multi-site pool environments.</p>
-        <div class="features">
-          <article class="feature">
+        <p class="section-lead">Day-to-day administration for single hosts and multi-site pool environments</p>
+        <div class="facts">
+          <article>
             <h3>Pools and hosts</h3>
             <p>Multiple pools, maintenance mode, coordinator changes, host membership and certificate pinning.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Virtual machines</h3>
             <p>Create, import, migrate, copy and delete VMs. Templates, snapshots and full hardware configuration.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Browser console</h3>
             <p>Integrated VNC console with keyboard macros and clipboard support. RDP file download.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Storage and networking</h3>
             <p>SR management including iSCSI discovery and space reclamation. Networks, bonds and VLANs.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Host updates</h3>
-            <p>Rolling updates with automatic VM evacuation, required restarts and e-mail notification.</p>
+            <p>Rolling updates with automatic VM evacuation, required restarts and e-mail notification. Rolling Pool Upgrade comes with 1.0.9 as an experimental function.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>GPU and PVS-Accelerator</h3>
             <p>Physical GPUs and vGPUs, placement policies and PVS read caching.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Multi-site</h3>
             <p>Pools behind NAT or firewalls, including consoles and performance data.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Monitoring</h3>
             <p>Performance graphs, alerts, events, audit log and syslog forwarding.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Users and roles</h3>
             <p>Admin, Operator and Viewer roles. Two-factor authentication and Microsoft Entra ID.</p>
           </article>
@@ -180,19 +182,30 @@
     <section id="screenshots" class="section alt">
       <div class="wrap">
         <h2>Screenshots</h2>
-        <p class="section-lead">Available in light and dark theme.</p>
+        <div class="shots-large">
+          <article class="shot-large">
+            <a href="img/pool-vms.png"><img src="img/pool-vms.png" width="1440" height="900" loading="lazy" alt="The VMs of a pool with live CPU and memory usage"></a>
+            <div>
+              <h3>All VMs of a pool in one list</h3>
+              <p>CPU and memory usage live, with host, uptime and VM Tools version. Several VMs can be started, shut down or restarted at once. This view comes with 1.0.9.</p>
+            </div>
+          </article>
+          <article class="shot-large">
+            <a href="img/pool-updates.png"><img src="img/pool-updates.png" width="1440" height="900" loading="lazy" alt="XenServer updates per host"></a>
+            <div>
+              <h3>Host updates, one host at a time</h3>
+              <p>The VMs of a host move to other hosts before its update and return afterwards. Workload Balancing is paused meanwhile.</p>
+            </div>
+          </article>
+        </div>
         <div class="gallery">
           <figure><a href="img/pool.png"><img src="img/pool.png" width="1440" height="900" loading="lazy" alt="Pool overview with hosts and VMs"></a><figcaption>Pool overview</figcaption></figure>
           <figure><a href="img/vm.png"><img src="img/vm.png" width="1440" height="900" loading="lazy" alt="Virtual machine details"></a><figcaption>Virtual machine</figcaption></figure>
           <figure><a href="img/pool-memory.png"><img src="img/pool-memory.png" width="1440" height="900" loading="lazy" alt="Pool memory overview"></a><figcaption>Memory</figcaption></figure>
-          <figure><a href="img/pool-updates.png"><img src="img/pool-updates.png" width="1440" height="900" loading="lazy" alt="XenServer updates per host"></a><figcaption>Updates</figcaption></figure>
           <figure><a href="img/pool-gpu.png"><img src="img/pool-gpu.png" width="1440" height="900" loading="lazy" alt="GPUs and vGPU capacity"></a><figcaption>GPUs</figcaption></figure>
           <figure><a href="img/host-network.png"><img src="img/host-network.png" width="1440" height="900" loading="lazy" alt="Host networking with bonds and VLANs"></a><figcaption>Networking</figcaption></figure>
+          <figure><a href="img/dark-dashboard.png"><img src="img/dark-dashboard.png" width="1440" height="900" loading="lazy" alt="XenMan dashboard in the dark theme"></a><figcaption>Dark theme</figcaption></figure>
         </div>
-        <figure class="dark-shot">
-          <a href="img/dark-dashboard.png"><img src="img/dark-dashboard.png" width="1440" height="900" loading="lazy" alt="XenMan dashboard in the dark theme"></a>
-          <figcaption>Dark theme</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -200,12 +213,12 @@
       <div class="wrap split">
         <div>
           <h2>Production use</h2>
-          <p>XenMan has been in production use for more than eight months and covers day-to-day pool and VM administration.</p>
+          <p>XenMan is in production use and covers day-to-day pool and VM administration.</p>
           <p>The functions listed here are not yet available and still require XenCenter.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Not yet supported</h3>
-          <ul class="tags">
+          <ul class="list two">
             <li>HA configuration</li>
             <li>GFS2 and pool clustering</li>
             <li>OVF import</li>
@@ -214,34 +227,32 @@
             <li>Disaster recovery</li>
             <li>Active Directory</li>
             <li>Server Status Reports</li>
-            <li>Rolling Pool Upgrade</li>
           </ul>
         </div>
       </div>
     </section>
 
     <section id="faq" class="section">
-      <div class="wrap">
+      <div class="wrap aside">
         <h2>Frequently asked questions</h2>
-        <p class="section-lead">About XenMan as a web interface for XenServer.</p>
-        <div class="features">
-          <article class="feature">
+        <div class="facts one">
+          <article>
             <h3>Is there a web interface for XenServer?</h3>
             <p>Yes. XenMan is a web interface for XenServer and XCP-ng. It runs as an appliance VM or as a Docker container and manages pools, hosts and virtual machines from any browser.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Can XenMan replace XenCenter?</h3>
             <p>For day-to-day administration, yes: pools, hosts, VMs, consoles, storage, networking, updates and performance. A few functions still require XenCenter, see Not yet supported above.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Which XenServer versions are supported?</h3>
             <p>XenServer 8 and XCP-ng 8. XenMan is developed and tested on XenServer 8.4. It works with XenServer 9, which is not yet fully tested.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Does XenMan need software on the hosts?</h3>
             <p>No. XenMan connects to the pool coordinator through the XenServer API over HTTPS. Nothing is installed on the hosts.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Is XenMan free?</h3>
             <p>Yes. XenMan is licensed under MIT with Commons Clause: free to use, modify and distribute. Resale is not permitted.</p>
           </article>
@@ -255,60 +266,71 @@
         <p class="section-lead">Default login: <code>admin</code> / <code>admin</code>. A new password is required at first sign-in.</p>
         <div class="install">
           <article class="card">
-            <h3>Appliance</h3>
-            <p>Preconfigured XenServer VM based on Debian 13, delivered as <code>.xva</code> file.</p>
-            <pre><code>xe vm-import filename=xenman-appliance-&lt;version&gt;.xva</code></pre>
-            <p class="small">Alternatively via XenCenter: File &gt; Import. The VM console shows the assigned IP address. Updates are installed as signed packages, Debian security updates automatically.</p>
-            <a class="button primary" href="https://github.com/xenman-project/xenman/releases/latest">Download appliance</a>
+            <div>
+              <h3>Appliance</h3>
+              <p>Preconfigured XenServer VM based on Debian 13, delivered as <code>.xva</code> file.</p>
+              <a class="button primary" href="https://github.com/xenman-project/xenman/releases/latest">Download appliance</a>
+            </div>
+            <div>
+              <pre><code>xe vm-import filename=xenman-appliance-&lt;version&gt;.xva</code></pre>
+              <p class="small">Alternatively via XenCenter: File &gt; Import. The VM console shows the assigned IP address. Updates are installed as signed packages, Debian security updates automatically.</p>
+            </div>
           </article>
           <article class="card">
-            <h3>Docker</h3>
-            <p>Official image <code>ghcr.io/xenman-project/xenman</code> with persistent data volume.</p>
-            <pre><code>curl -O https://raw.githubusercontent.com/xenman-project/xenman/main/docker-compose.yml
+            <div>
+              <h3>Docker</h3>
+              <p>Official image <code>ghcr.io/xenman-project/xenman</code> with persistent data volume.</p>
+              <a class="button secondary" href="https://github.com/xenman-project/xenman#docker">Docker documentation</a>
+            </div>
+            <div>
+              <pre><code>curl -O https://raw.githubusercontent.com/xenman-project/xenman/main/docker-compose.yml
 docker compose up -d</code></pre>
-            <p class="small">Access via <code>https://&lt;host&gt;:3001</code>.</p>
-            <a class="button secondary" href="https://github.com/xenman-project/xenman#docker">Docker documentation</a>
+              <p class="small">Access via <code>https://&lt;host&gt;:3001</code>.</p>
+            </div>
           </article>
           <article class="card">
-            <h3>Source</h3>
-            <p>Requires Node.js 24 or later.</p>
-            <pre><code>git clone https://github.com/xenman-project/xenman.git
+            <div>
+              <h3>Source</h3>
+              <p>Requires Node.js 24 or later.</p>
+              <a class="button secondary" href="https://github.com/xenman-project/xenman#getting-started">Documentation</a>
+            </div>
+            <div>
+              <pre><code>git clone https://github.com/xenman-project/xenman.git
 cd xenman
 npm install
 npm run build
 npm start</code></pre>
-            <a class="button secondary" href="https://github.com/xenman-project/xenman#getting-started">Documentation</a>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <section id="security" class="section">
-      <div class="wrap">
+      <div class="wrap aside">
         <h2>Security</h2>
-        <p class="section-lead">Designed for operation in production infrastructure.</p>
-        <div class="features">
-          <article class="feature">
+        <div class="facts two">
+          <article>
             <h3>HTTPS only</h3>
             <p>Automatic or custom TLS certificate. HTTP redirect and HSTS.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Certificate pinning</h3>
             <p>Connections only to hosts with trusted certificates. Changes are reported to administrators.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Encrypted credentials</h3>
             <p>Stored passwords are encrypted with AES-256-GCM. On the appliance, the key is bound to the system and TPM.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Access control</h3>
             <p>Role-based permissions per pool. Two-factor authentication or Microsoft Entra ID with MFA.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Audit log</h3>
             <p>All actions are logged with user and timestamp.</p>
           </article>
-          <article class="feature">
+          <article>
             <h3>Server-side sessions</h3>
             <p>XenServer sessions remain on the server and are never exposed to the browser.</p>
           </article>
@@ -322,8 +344,9 @@ npm start</code></pre>
           <h2>Development</h2>
           <p>XenMan is developed with AI assistance under the direction of its maintainers and tested on production XenServer pools. XenCenter-compatible behaviour is based on the published XenAdmin source code.</p>
           <p>We recommend evaluating XenMan in a test environment before production use.</p>
+          <a class="button secondary" href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">Changelog</a>
         </div>
-        <div class="card stack">
+        <div>
           <h3>Technology</h3>
           <ul class="list">
             <li>Next.js 16, React 19, TypeScript</li>
@@ -331,7 +354,6 @@ npm start</code></pre>
             <li>XenAPI via JSON-RPC over HTTPS</li>
             <li>noVNC</li>
           </ul>
-          <a class="button secondary" href="https://github.com/xenman-project/xenman/blob/main/CHANGELOG.md">Changelog</a>
         </div>
       </div>
     </section>

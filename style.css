@@ -310,3 +310,15 @@ pre code { font-size: 13px; }
   .gallery { margin-top: 48px; }
   .footer-inner { grid-template-columns: 1fr; }
 }
+
+/* Screenshots: click to enlarge (docs/docs.js) */
+a.zoom { display: block; cursor: zoom-in; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; padding: 24px;
+  background: rgb(5 15 18 / 88%); cursor: zoom-out;
+}
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: min(1440px, 100%); max-height: calc(100vh - 96px); width: auto; height: auto; border-radius: var(--radius); box-shadow: 0 12px 48px rgb(0 0 0 / 50%); }
+.lightbox-caption { color: #dfe8eb; font-size: 0.9rem; margin: 0; }
+body.lightbox-open { overflow: hidden; }

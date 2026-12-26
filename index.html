@@ -110,6 +110,7 @@
     </div>
   </header>
   <script src="menu.js"></script>
+  <script src="docs/docs.js" defer></script>
 
   <main id="top">
     <section class="hero">
@@ -126,10 +127,12 @@
           <p class="hero-note" id="download-rc" hidden>For test environments: <a href="https://github.com/xenman-project/xenman/releases" id="download-rc-label">Release candidate</a></p>
         </div>
         <figure class="hero-shot">
-          <picture>
-            <source srcset="img/dark-dashboard.png" media="(prefers-color-scheme: dark)">
-            <img src="img/dashboard.png" width="1440" height="900" fetchpriority="high" alt="XenMan dashboard with resources, capacity, pools and XenServer updates">
-          </picture>
+          <a class="zoom" href="img/dashboard.png">
+            <picture>
+              <source srcset="img/dark-dashboard.png" media="(prefers-color-scheme: dark)">
+              <img src="img/dashboard.png" width="1440" height="900" fetchpriority="high" alt="XenMan dashboard with resources, capacity, pools and XenServer updates">
+            </picture>
+          </a>
         </figure>
       </div>
     </section>
@@ -184,14 +187,14 @@
         <h2>Screenshots</h2>
         <div class="shots-large">
           <article class="shot-large">
-            <a href="img/pool-vms.png"><img src="img/pool-vms.png" width="1440" height="900" loading="lazy" alt="The VMs of a pool with live CPU and memory usage"></a>
+            <a class="zoom" href="img/pool-vms.png"><img src="img/pool-vms.png" width="1440" height="900" loading="lazy" alt="The VMs of a pool with live CPU and memory usage"></a>
             <div>
               <h3>All VMs of a pool in one list</h3>
               <p>CPU and memory usage live, with host, uptime and VM Tools version. Several VMs can be started, shut down or restarted at once. This view comes with 1.0.9.</p>
             </div>
           </article>
           <article class="shot-large">
-            <a href="img/pool-updates.png"><img src="img/pool-updates.png" width="1440" height="900" loading="lazy" alt="XenServer updates per host"></a>
+            <a class="zoom" href="img/pool-updates.png"><img src="img/pool-updates.png" width="1440" height="900" loading="lazy" alt="XenServer updates per host"></a>
             <div>
               <h3>Host updates, one host at a time</h3>
               <p>The VMs of a host move to other hosts before its update and return afterwards. Workload Balancing is paused meanwhile.</p>
@@ -199,12 +202,12 @@
           </article>
         </div>
         <div class="gallery">
-          <figure><a href="img/pool.png"><img src="img/pool.png" width="1440" height="900" loading="lazy" alt="Pool overview with hosts and VMs"></a><figcaption>Pool overview</figcaption></figure>
-          <figure><a href="img/vm.png"><img src="img/vm.png" width="1440" height="900" loading="lazy" alt="Virtual machine details"></a><figcaption>Virtual machine</figcaption></figure>
-          <figure><a href="img/pool-memory.png"><img src="img/pool-memory.png" width="1440" height="900" loading="lazy" alt="Pool memory overview"></a><figcaption>Memory</figcaption></figure>
-          <figure><a href="img/pool-gpu.png"><img src="img/pool-gpu.png" width="1440" height="900" loading="lazy" alt="GPUs and vGPU capacity"></a><figcaption>GPUs</figcaption></figure>
-          <figure><a href="img/host-network.png"><img src="img/host-network.png" width="1440" height="900" loading="lazy" alt="Host networking with bonds and VLANs"></a><figcaption>Networking</figcaption></figure>
-          <figure><a href="img/dark-dashboard.png"><img src="img/dark-dashboard.png" width="1440" height="900" loading="lazy" alt="XenMan dashboard in the dark theme"></a><figcaption>Dark theme</figcaption></figure>
+          <figure><a class="zoom" href="img/pool.png"><img src="img/pool.png" width="1440" height="900" loading="lazy" alt="Pool overview with hosts and VMs"></a><figcaption>Pool overview</figcaption></figure>
+          <figure><a class="zoom" href="img/vm.png"><img src="img/vm.png" width="1440" height="900" loading="lazy" alt="Virtual machine details"></a><figcaption>Virtual machine</figcaption></figure>
+          <figure><a class="zoom" href="img/pool-memory.png"><img src="img/pool-memory.png" width="1440" height="900" loading="lazy" alt="Pool memory overview"></a><figcaption>Memory</figcaption></figure>
+          <figure><a class="zoom" href="img/pool-gpu.png"><img src="img/pool-gpu.png" width="1440" height="900" loading="lazy" alt="GPUs and vGPU capacity"></a><figcaption>GPUs</figcaption></figure>
+          <figure><a class="zoom" href="img/host-network.png"><img src="img/host-network.png" width="1440" height="900" loading="lazy" alt="Host networking with bonds and VLANs"></a><figcaption>Networking</figcaption></figure>
+          <figure><a class="zoom" href="img/dark-dashboard.png"><img src="img/dark-dashboard.png" width="1440" height="900" loading="lazy" alt="XenMan dashboard in the dark theme"></a><figcaption>Dark theme</figcaption></figure>
         </div>
       </div>
     </section>

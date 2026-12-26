@@ -24,7 +24,8 @@
     a.addEventListener("click", (e) => {
       e.preventDefault();
       const small = a.querySelector("img");
-      img.src = a.href;
+      // What the page shows: the top picture of the start page has a dark version.
+      img.src = small?.currentSrc || a.href;
       img.alt = small ? small.alt : "";
       caption.textContent = small ? small.alt : "";
       box.hidden = false;
